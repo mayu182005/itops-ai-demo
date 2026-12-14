@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'dev.itops'
+version = '1.0.0'
+description = 'ITOps AI demo: 3 Generative AI, 3 Agentic AI, 3 AI Security and 3 RAG use cases'
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+repositories { mavenCentral() }
+
+ext { langchain4jVersion = '1.24.1' }
+
+dependencies {
+    implementation platform("dev.langchain4j:langchain4j-bom:${langchain4jVersion}")
+
+    // Web, security, validation, metrics
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0'
+
+    // LLM abstraction, tool calling, document splitting, in-memory vector store
+    implementation 'dev.langchain4j:langchain4j'
+    // Optional LLM providers, selected with showcase.llm.provider
+    implementation 'dev.langchain4j:langchain4j-ollama'
+    implementation 'dev.langchain4j:langchain4j-anthropic'
+    implementation 'dev.langchain4j:langchain4j-google-ai-gemini'
+    // all-MiniLM-L6-v2 (quantised ONNX) embeddings, run inside the JVM
+    implementation 'dev.langchain4j:langchain4j-embeddings-all-minilm-l6-v2-q'
+
+    // DJL 0.34+ native tokenizers need glibc 2.34; 0.33.0 also runs on Ubuntu 20.04 (glibc 2.31).
+    constraints {
+        implementation('ai.djl.huggingface:tokenizers') { version { strictly '0.33.0' } }
+        implementation('ai.djl:api') { version { strictly '0.33.0' } }
+    }
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') { useJUnitPlatform() }
+
+tasks.named('javadoc') {
+    options.encoding = 'UTF-8'
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+    options.windowTitle = 'ITOps AI Demo'
+    options.links 'https://docs.oracle.com/en/java/javase/21/docs/api/'
+    failOnError = true
+}

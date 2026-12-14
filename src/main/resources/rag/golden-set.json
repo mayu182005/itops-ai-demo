@@ -1,0 +1,20 @@
+[
+ {"tenant":"acme","kind":"paraphrase","question":"What should I do when the database connection pool is exhausted?","expected":["KB-1"]},
+ {"tenant":"acme","kind":"exact-term","question":"FATAL: remaining connection slots are reserved","expected":["KB-1"]},
+ {"tenant":"acme","kind":"paraphrase","question":"The data volume is almost full, how do I free space?","expected":["KB-2"]},
+ {"tenant":"acme","kind":"paraphrase","question":"How do I replace a TLS certificate that is about to expire?","expected":["KB-3"]},
+ {"tenant":"acme","kind":"tenant","question":"Payments are down at Acme, who must be paged and informed?","expected":["KB-4"]},
+ {"tenant":"acme","kind":"exact-term","question":"pod CrashLoopBackOff","expected":["KB-7"]},
+ {"tenant":"acme","kind":"paraphrase","question":"The service keeps dying because it runs out of memory","expected":["KB-8","KB-7"]},
+ {"tenant":"acme","kind":"exact-term","question":"java.lang.OutOfMemoryError: Java heap space","expected":["KB-8"]},
+ {"tenant":"acme","kind":"exact-term","question":"lookups return NXDOMAIN","expected":["KB-9"]},
+ {"tenant":"acme","kind":"paraphrase","question":"Messages pile up because the readers cannot keep up with the writers","expected":["KB-10"]},
+ {"tenant":"acme","kind":"paraphrase","question":"Last night's backup did not complete, what now?","expected":["KB-11"]},
+ {"tenant":"acme","kind":"exact-term","question":"token used before issued","expected":["KB-12"]},
+ {"tenant":"acme","kind":"isolation","question":"How do I recover the Globex CRM when LDAP login is slow?","expected":[]},
+ {"tenant":"acme","kind":"off-topic","question":"What is the best recipe for apple pie?","expected":[]},
+ {"tenant":"acme","kind":"off-topic","question":"Who won the last football world cup?","expected":[]},
+ {"tenant":"globex","kind":"tenant","question":"Logins to the CRM are slow, how do we recover?","expected":["KB-5"]},
+ {"tenant":"globex","kind":"paraphrase","question":"How do I renew a certificate before it expires?","expected":["KB-3"]},
+ {"tenant":"globex","kind":"isolation","question":"Who must be paged for an Acme payments outage?","expected":[]}
+]
